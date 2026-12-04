@@ -94,10 +94,11 @@ body.op #ops{opacity:1;pointer-events:auto}
 (function(){
 'use strict';
 const DEF={ytKey:'',jfKey:'',formId:'263373882251057',padletUrl:'',pollSec:10,maxMin:10,tzSec:8,tz:'',
- defaults:["Mariah Carey All I Want for Christmas Is You","Wham Last Christmas","Michael Buble Its Beginning to Look a Lot Like Christmas","Frank Sinatra Let It Snow","Ariana Grande Santa Tell Me"].join('\n')};
+ defaults:["Mariah Carey All I Want for Christmas Is You","Wham Last Christmas","Michael Buble Its Beginning to Look a Lot Like Christmas","Frank Sinatra Let It Snow","Ariana Grande Santa Tell Me","Kelly Clarkson Underneath the Tree"].join('\n')};
 const LS=(k,v)=>{try{if(v===undefined){const s=localStorage.getItem(k);return s?JSON.parse(s):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 try{const m=location.hash.match(/[#&]cfg=([^&]+)/);if(m){const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));LS('atecMusicCfg',Object.assign({},LS('atecMusicCfg')||{},o));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 let cfg=Object.assign({},DEF,LS('atecMusicCfg')||{});
+if(cfg.defaults===DEF.defaults.replace('\nKelly Clarkson Underneath the Tree',''))cfg.defaults=DEF.defaults;
 let Q=LS('atecMusicQueue')||[];          // {sid,text,name,state:'wait'|'play'|'done'|'skip', res:[{id,title,dur}], ri:0, def:false}
 let seen=new Set(LS('atecMusicSeen')||[]);
 let defIdx=LS('atecMusicDef')||0;
