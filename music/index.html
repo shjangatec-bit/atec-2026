@@ -79,7 +79,6 @@ body.op #ops{opacity:1;pointer-events:auto}
     <div class="hd"><div class="lab">신청곡 목록</div><small id="cnt"></small></div>
     <div id="list"></div>
     <div class="slot"><div id="tz"></div><div id="toast"></div></div>
-    <div class="foot"><img alt="QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQMAAACZOPi8AAAABlBMVEUUEiv///9QjTONAAABEUlEQVR42u2ZQRJCIQxDM97/znEU2hRduPeBGz6yyrSvaZF/Ld0b7Bta67Wx6iCnD/1a/3RDJdp7s1RZ2zoF6qEdGdp7j1OyHq4PXz208BF+gPXoeFAYDObH3nz8sPWlS6+6Ps9jJj/Kf4yPLRYwX1Y8NE2kgquZ+bJEcUxqyi5VD0cJOyWXyY9KmQmTpiovPlTE6BIz/oL6DysyqHkC5UcjI0IEJsB86QJbyZLun5kvVWQqXIaDZ/ZzyhRoBAc0PkY3exhUc/1HtOh+V9ujcvtbn9MP7Dz5KDRjGiIuPzZBD6cuLD96Oha3CubHnCfrYAldj36d02jpuO9z9pyLGTv/iNvQtOoyur+97/v3xvd6AuR5JcfEe/G/AAAAAElFTkSuQmCC"><div>신청곡 QR로<br>지금 신청하세요</div></div>
   </div>
 </div>
 
@@ -94,7 +93,7 @@ body.op #ops{opacity:1;pointer-events:auto}
 <script>
 (function(){
 'use strict';
-const DEF={ytKey:'',jfKey:'',formId:'263373882251057',padletUrl:'',pollSec:10,maxMin:10,tzSec:8,tz:['지금 나오는 이 노래, 누가 신청했을까요?','QR을 찍고 한 줄만 적으면 돼요','오늘 밤 이 스크린은 여러분이 채웁니다','다음 곡은 이 중 누구의 선택일까요?','올해 기억에 남는 일, 사진과 한마디로 남겨 보세요'].join('\n'),
+const DEF={ytKey:'',jfKey:'',formId:'263373882251057',padletUrl:'',pollSec:10,maxMin:10,tzSec:8,tz:'',
  defaults:["Mariah Carey All I Want for Christmas Is You","Wham Last Christmas","Michael Buble Its Beginning to Look a Lot Like Christmas","Frank Sinatra Let It Snow","Ariana Grande Santa Tell Me"].join('\n')};
 const LS=(k,v)=>{try{if(v===undefined){const s=localStorage.getItem(k);return s?JSON.parse(s):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let cfg=Object.assign({},DEF,LS('atecMusicCfg')||{});
@@ -124,10 +123,10 @@ function dot(ok,msg){const d=$('dot');d.className=ok?'ok':'bad';d.title=msg||''}
 function waiting(){return Q.filter(x=>x.state==='wait')}
 function render(){
  const w=waiting();$('cnt').textContent=w.length?('대기 '+w.length+'곡'):'';
- let h='';const show=w.slice(0,4);
+ let h='';const show=w.slice(0,6);
  show.forEach((x,i)=>{h+='<div class="it'+(i===0?' nx':'')+'"><div class="n">'+(i+1)+'</div><div class="t"><b>'+esc(x.text)+'</b><s>'+(i===0?'다음 곡':'&nbsp;')+'</s></div><div class="w">'+esc(x.name||'익명')+'</div><div class="x" data-sid="'+esc(x.sid)+'" title="삭제">✕</div></div>'});
  if(!w.length)h='<div class="empty">아직 신청곡이 없어요 🎶</div>';
- if(w.length>4)h+='<div class="more">외 '+(w.length-4)+'곡 대기 중</div>';
+ if(w.length>6)h+='<div class="more">외 '+(w.length-6)+'곡 대기 중</div>';
  $('list').innerHTML=h;
  const c=cur;
  if(c){$('ttl').textContent=c.title||c.text;$('sub').innerHTML=c.def?'송년회 기본곡':(esc(c.text)+' · 신청 <em>'+esc(c.name||'익명')+'</em>')}
@@ -232,7 +231,7 @@ function addManual(text,name){if(!text.trim())return;Q.push({sid:'m-'+Date.now()
 /* ---- teaser / pinned message ---- */
 let pin=LS('atecMusicPin')||'',tzI=0,tzTimer=null;
 function tzTick(){const e=$('tz');if(pin){e.textContent=pin;e.className='pin';return}
- const L=(cfg.tz||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length){e.className='';e.textContent='';return}
+ const L=''.split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length){e.className='';e.textContent='';return}
  e.className='';setTimeout(()=>{if(pin)return;e.textContent=L[tzI%L.length];e.className='on';tzI++},450)}
 function tzStart(){clearInterval(tzTimer);tzTick();tzTimer=setInterval(tzTick,Math.max(3,+cfg.tzSec||8)*1000)}
 function setPin(t){pin=(t||'').trim();LS('atecMusicPin',pin);tzTick()}
