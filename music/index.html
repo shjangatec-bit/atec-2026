@@ -13,8 +13,8 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif
 .ph b{font-family:"Noto Serif KR","Malgun Gothic",serif;font-size:56px;color:#e8c97a}
 .side{position:absolute;right:50px;top:40px;width:600px;height:1000px;border-radius:22px;background:#0d0b20ee;border:1px solid #e8c97a66;padding:30px 34px;display:flex;flex-direction:column}
 .lab{font-size:19px;letter-spacing:5px;color:#e8c97a}
-#ytbox{margin-top:12px;width:100%;height:190px;border-radius:12px;overflow:hidden;background:#000;display:flex;justify-content:center}
-#ytbox iframe,#ytbox #yt{width:338px;height:190px}
+#ytbox{margin-top:12px;width:100%;height:298px;border-radius:12px;overflow:hidden;background:#000;display:flex;justify-content:center}
+#ytbox iframe,#ytbox #yt{width:100%;height:298px}
 .tt{margin-top:14px;font-family:"Noto Serif KR","Malgun Gothic",serif;font-size:40px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s{margin-top:6px;font-size:23px;color:#c9c3e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s em{font-style:normal;color:#e8c97a}
 .bar{margin-top:14px;height:5px;border-radius:3px;background:#ffffff22}.bar b{display:block;width:0;height:100%;background:#e8c97a;border-radius:3px;transition:width .5s linear}
@@ -124,10 +124,10 @@ function dot(ok,msg){const d=$('dot');d.className=ok?'ok':'bad';d.title=msg||''}
 function waiting(){return Q.filter(x=>x.state==='wait')}
 function render(){
  const w=waiting();$('cnt').textContent=w.length?('대기 '+w.length+'곡'):'';
- let h='';const show=w.slice(0,6);
+ let h='';const show=w.slice(0,4);
  show.forEach((x,i)=>{h+='<div class="it'+(i===0?' nx':'')+'"><div class="n">'+(i+1)+'</div><div class="t"><b>'+esc(x.text)+'</b><s>'+(i===0?'다음 곡':'&nbsp;')+'</s></div><div class="w">'+esc(x.name||'익명')+'</div><div class="x" data-sid="'+esc(x.sid)+'" title="삭제">✕</div></div>'});
  if(!w.length)h='<div class="empty">아직 신청곡이 없어요 🎶</div>';
- if(w.length>6)h+='<div class="more">외 '+(w.length-6)+'곡 대기 중</div>';
+ if(w.length>4)h+='<div class="more">외 '+(w.length-4)+'곡 대기 중</div>';
  $('list').innerHTML=h;
  const c=cur;
  if(c){$('ttl').textContent=c.title||c.text;$('sub').innerHTML=c.def?'송년회 기본곡':(esc(c.text)+' · 신청 <em>'+esc(c.name||'익명')+'</em>')}
