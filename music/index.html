@@ -30,8 +30,11 @@ body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif
 body.op .it .x{display:block}
 .more{margin-top:10px;text-align:center;font-size:20px;color:#a9a3c9}
 .empty{margin-top:16px;text-align:center;font-size:24px;color:#a9a3c9;padding:24px 0}
-#toast{margin-top:12px;background:#e8c97a;color:#14122b;padding:10px 20px;border-radius:30px;font-size:22px;font-weight:700;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#toast.on{opacity:1}
+.slot{position:relative;margin-top:12px;height:64px}
+#toast,#tz{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:32px;padding:0 22px;font-size:23px;line-height:1.3;transition:opacity .5s}
+#tz{color:#c9c3e6;opacity:0}#tz.on{opacity:1}
+#tz.pin{background:#7ad0ff;color:#14122b;font-weight:700;opacity:1}
+#toast{background:#e8c97a;color:#14122b;font-weight:700;opacity:0;z-index:2}#toast.on{opacity:1}
 .foot{margin-top:auto;display:flex;align-items:center;gap:20px;padding-top:14px;border-top:1px solid #ffffff22}
 .foot img{width:104px;height:104px;border-radius:8px;border:5px solid #fff;flex:none;image-rendering:pixelated}
 .foot div{font-size:23px;color:#c9c3e6;line-height:1.5}
@@ -75,7 +78,7 @@ body.op #ops{opacity:1;pointer-events:auto}
     <div class="hr"></div>
     <div class="hd"><div class="lab">신청곡 목록</div><small id="cnt"></small></div>
     <div id="list"></div>
-    <div id="toast"></div>
+    <div class="slot"><div id="tz"></div><div id="toast"></div></div>
     <div class="foot"><img alt="QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQMAAACZOPi8AAAABlBMVEUUEiv///9QjTONAAABEUlEQVR42u2ZQRJCIQxDM97/znEU2hRduPeBGz6yyrSvaZF/Ld0b7Bta67Wx6iCnD/1a/3RDJdp7s1RZ2zoF6qEdGdp7j1OyHq4PXz208BF+gPXoeFAYDObH3nz8sPWlS6+6Ps9jJj/Kf4yPLRYwX1Y8NE2kgquZ+bJEcUxqyi5VD0cJOyWXyY9KmQmTpiovPlTE6BIz/oL6DysyqHkC5UcjI0IEJsB86QJbyZLun5kvVWQqXIaDZ/ZzyhRoBAc0PkY3exhUc/1HtOh+V9ujcvtbn9MP7Dz5KDRjGiIuPzZBD6cuLD96Oha3CubHnCfrYAldj36d02jpuO9z9pyLGTv/iNvQtOoyur+97/v3xvd6AuR5JcfEe/G/AAAAAElFTkSuQmCC"><div>신청곡 QR로<br>지금 신청하세요</div></div>
   </div>
 </div>
@@ -91,7 +94,7 @@ body.op #ops{opacity:1;pointer-events:auto}
 <script>
 (function(){
 'use strict';
-const DEF={ytKey:'',jfKey:'',formId:'263373882251057',padletUrl:'',pollSec:10,maxMin:10,
+const DEF={ytKey:'',jfKey:'',formId:'263373882251057',padletUrl:'',pollSec:10,maxMin:10,tzSec:8,tz:['지금 나오는 이 노래, 누가 신청했을까요?','QR을 찍고 한 줄만 적으면 돼요','오늘 밤 이 스크린은 여러분이 채웁니다','다음 곡은 이 중 누구의 선택일까요?','올해 기억에 남는 일, 사진과 한마디로 남겨 보세요'].join('\n'),
  defaults:["Mariah Carey All I Want for Christmas Is You","Wham Last Christmas","Michael Buble Its Beginning to Look a Lot Like Christmas","Frank Sinatra Let It Snow","Ariana Grande Santa Tell Me"].join('\n')};
 const LS=(k,v)=>{try{if(v===undefined){const s=localStorage.getItem(k);return s?JSON.parse(s):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let cfg=Object.assign({},DEF,LS('atecMusicCfg')||{});
@@ -123,7 +126,7 @@ function render(){
  const w=waiting();$('cnt').textContent=w.length?('대기 '+w.length+'곡'):'';
  let h='';const show=w.slice(0,4);
  show.forEach((x,i)=>{h+='<div class="it'+(i===0?' nx':'')+'"><div class="n">'+(i+1)+'</div><div class="t"><b>'+esc(x.text)+'</b><s>'+(i===0?'다음 곡':'&nbsp;')+'</s></div><div class="w">'+esc(x.name||'익명')+'</div><div class="x" data-sid="'+esc(x.sid)+'" title="삭제">✕</div></div>'});
- if(!w.length)h='<div class="empty">신청곡이 없어요<br>QR로 신청해 주세요 🎶</div>';
+ if(!w.length)h='<div class="empty">아직 신청곡이 없어요 🎶</div>';
  if(w.length>4)h+='<div class="more">외 '+(w.length-4)+'곡 대기 중</div>';
  $('list').innerHTML=h;
  const c=cur;
@@ -226,6 +229,14 @@ async function poll(){
 let pt=null;function startPoll(){clearInterval(pt);poll();pt=setInterval(poll,Math.max(5,+cfg.pollSec||10)*1000)}
 function addManual(text,name){if(!text.trim())return;Q.push({sid:'m-'+Date.now(),text:text.trim(),name:name||'',state:'wait',res:null,ri:0,def:false});save();render();toast('🎵 추가: '+text.trim());if(started&&!cur&&!resolving)nextTrack('new');else preloadNext()}
 
+/* ---- teaser / pinned message ---- */
+let pin=LS('atecMusicPin')||'',tzI=0,tzTimer=null;
+function tzTick(){const e=$('tz');if(pin){e.textContent=pin;e.className='pin';return}
+ const L=(cfg.tz||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length){e.className='';e.textContent='';return}
+ e.className='';setTimeout(()=>{if(pin)return;e.textContent=L[tzI%L.length];e.className='on';tzI++},450)}
+function tzStart(){clearInterval(tzTimer);tzTick();tzTimer=setInterval(tzTick,Math.max(3,+cfg.tzSec||8)*1000)}
+function setPin(t){pin=(t||'').trim();LS('atecMusicPin',pin);tzTick()}
+
 /* ---- operator ---- */
 let opT=null;function showOp(){document.body.classList.add('op');clearTimeout(opT);opT=setTimeout(()=>{if(!$('ovl').classList.contains('on'))document.body.classList.remove('op')},3500)}
 addEventListener('mousemove',showOp);
@@ -236,7 +247,7 @@ function doMute(){if(!player)return;player.isMuted()?(player.unMute(),$('bMute')
 $('bNext').onclick=doNext;$('bAlt').onclick=doAlt;$('bPause').onclick=doPause;$('bMute').onclick=doMute;$('bSet').onclick=()=>openCard('set');$('bHelp').onclick=()=>openCard('help');
 function closeCard(){$('ovl').classList.remove('on')}
 function openCard(w){const c=$('card');
- if(w==='help'){c.innerHTML='<h2>운영 단축키</h2><p><kbd>→</kbd> 또는 <kbd>N</kbd> 다음 곡 &nbsp; <kbd>R</kbd> 다른 영상(같은 곡의 다음 검색 결과) &nbsp; <kbd>Space</kbd> 일시정지/재생<br><kbd>M</kbd> 음소거 &nbsp; <kbd>X</kbd> 다음 대기곡 삭제 &nbsp; <kbd>S</kbd> 설정 &nbsp; <kbd>H</kbd> 도움말 &nbsp; <kbd>F</kbd> 전체화면<br>마우스를 움직이면 아래쪽에 운영 버튼이 나타났다가 몇 초 뒤 사라져요.<br>광고가 나오면 영상 칸의 "건너뛰기"를 직접 눌러 주세요(5초 후 활성화).</p><div class="row"><button class="g" id="cx">닫기</button></div>';
+ if(w==='help'){c.innerHTML='<h2>운영 단축키</h2><p><kbd>→</kbd> 또는 <kbd>N</kbd> 다음 곡 &nbsp; <kbd>R</kbd> 다른 영상(같은 곡의 다음 검색 결과) &nbsp; <kbd>Space</kbd> 일시정지/재생<br><kbd>M</kbd> 음소거 &nbsp; <kbd>X</kbd> 다음 대기곡 삭제 &nbsp; <kbd>S</kbd> 설정 &nbsp; <kbd>P</kbd> 지금 띄울 문구 &nbsp; <kbd>H</kbd> 도움말 &nbsp; <kbd>F</kbd> 전체화면<br>마우스를 움직이면 아래쪽에 운영 버튼이 나타났다가 몇 초 뒤 사라져요.<br>광고가 나오면 영상 칸의 "건너뛰기"를 직접 눌러 주세요(5초 후 활성화).</p><div class="row"><button class="g" id="cx">닫기</button></div>';
  }else{
   c.innerHTML='<h2>설정</h2>'+
   '<label>유튜브 API 키</label><input id="f_yt" value="'+esc(cfg.ytKey)+'">'+
@@ -245,9 +256,12 @@ function openCard(w){const c=$('card');
   '<label>패드렛 슬라이드쇼 주소 (임베드/슬라이드쇼 URL)</label><input id="f_pad" value="'+esc(cfg.padletUrl)+'">'+
   '<label>신청 확인 간격(초) · 곡 최대 길이(분)</label><div style="display:flex;gap:10px"><input id="f_poll" value="'+esc(cfg.pollSec)+'"><input id="f_max" value="'+esc(cfg.maxMin)+'"></div>'+
   '<label>기본곡(신청곡이 없을 때, 한 줄에 한 곡)</label><textarea id="f_def">'+esc(cfg.defaults)+'</textarea>'+
+  '<label>화면 문구 (한 줄에 하나, 순서대로 돌아가며 나와요) · 바뀌는 간격(초)</label><textarea id="f_tz">'+esc(cfg.tz)+'</textarea><input id="f_tzs" value="'+esc(cfg.tzSec)+'" style="margin-top:6px;max-width:120px">'+
+  '<label>지금 바로 띄울 문구 (지우기 전까지 계속 나와요)</label><div style="display:flex;gap:10px"><input id="f_pin" value="'+esc(pin)+'" placeholder="예) 경품 추첨을 시작합니다!"><button class="g" id="pn" style="white-space:nowrap">띄우기</button><button class="g" id="pc" style="white-space:nowrap">지우기</button></div>'+
   '<label>직접 추가 (가수 - 제목)</label><div style="display:flex;gap:10px"><input id="f_add" placeholder="아이유 - 밤편지"><input id="f_addn" placeholder="이름(선택)" style="max-width:180px"></div>'+
   '<div class="row"><button id="sv">저장</button><button class="g" id="ad">직접 추가</button><button class="g" id="tj">연결 테스트</button><button class="g" id="rs">신청곡 초기화</button><button class="g" id="cx">닫기</button></div><div id="msg"></div>';
-  $('sv').onclick=()=>{cfg.ytKey=$('f_yt').value.trim();cfg.jfKey=$('f_jf').value.trim();cfg.formId=$('f_fid').value.trim();cfg.padletUrl=$('f_pad').value.trim();cfg.pollSec=+$('f_poll').value||10;cfg.maxMin=+$('f_max').value||10;cfg.defaults=$('f_def').value;LS('atecMusicCfg',cfg);setPadlet();startPoll();msg('저장했어요')};
+  $('sv').onclick=()=>{cfg.ytKey=$('f_yt').value.trim();cfg.jfKey=$('f_jf').value.trim();cfg.formId=$('f_fid').value.trim();cfg.padletUrl=$('f_pad').value.trim();cfg.pollSec=+$('f_poll').value||10;cfg.maxMin=+$('f_max').value||10;cfg.defaults=$('f_def').value;cfg.tz=$('f_tz').value;cfg.tzSec=+$('f_tzs').value||8;LS('atecMusicCfg',cfg);setPadlet();startPoll();tzStart();msg('저장했어요')};
+  $('pn').onclick=()=>{setPin($('f_pin').value);msg('화면에 띄웠어요')};$('pc').onclick=()=>{$('f_pin').value='';setPin('');msg('문구를 지웠어요')};
   $('ad').onclick=()=>{addManual($('f_add').value,$('f_addn').value);$('f_add').value='';$('f_addn').value='';msg('추가했어요')};
   $('rs').onclick=()=>{if(confirm('신청곡 목록과 확인 기록을 모두 지울까요?')){Q=[];seen=new Set();cur=null;save();render();msg('초기화했어요')}};
   $('tj').onclick=async()=>{msg('확인 중…');let o='';
@@ -269,6 +283,7 @@ addEventListener('keydown',e=>{
  else if(k==='m'||k==='M')doMute();
  else if(k==='s'||k==='S')openCard('set');
  else if(k==='h'||k==='H'||k==='?')openCard('help');
+ else if(k==='p'||k==='P'){openCard('set');const f=$('f_pin');if(f)f.focus()}
  else if(k==='x'||k==='X'){const w=waiting()[0];if(w){w.state='skip';save();render()}}
  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 });
@@ -282,7 +297,7 @@ $('bStart').onclick=async()=>{
  Q.forEach(q=>{if(q.state==='play')q.state='wait'});
  nextTrack('start');
 };
-setPadlet();render();startPoll();
+setPadlet();render();startPoll();tzStart();
 $('start').classList.add('on');
 window.__atec={get Q(){return Q},get cur(){return cur},addManual,nextTrack,poll,cfg};
 })();
