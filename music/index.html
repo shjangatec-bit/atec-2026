@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 송년회 신청곡</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;background:#0b0a1c;overflow:hidden}
+body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#f3ead2}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:radial-gradient(ellipse at 30% 0%,#2a2250 0%,#14122b 60%,#0b0a1c 100%);overflow:hidden}
+.left{position:absolute;left:50px;top:40px;width:1160px;height:1000px;border-radius:22px;overflow:hidden;border:1px solid #e8c97a33;background:#0d0b20}
+.left iframe{width:100%;height:100%;border:0;background:#fff}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#a9a3c9;font-size:30px;text-align:center;line-height:1.6;padding:60px}
+.ph b{font-family:"Noto Serif KR","Malgun Gothic",serif;font-size:56px;color:#e8c97a}
+.side{position:absolute;right:50px;top:40px;width:600px;height:1000px;border-radius:22px;background:#0d0b20ee;border:1px solid #e8c97a66;padding:30px 34px;display:flex;flex-direction:column}
+.lab{font-size:19px;letter-spacing:5px;color:#e8c97a}
+#ytbox{margin-top:12px;width:100%;height:190px;border-radius:12px;overflow:hidden;background:#000;display:flex;justify-content:center}
+#ytbox iframe,#ytbox #yt{width:338px;height:190px}
+.tt{margin-top:14px;font-family:"Noto Serif KR","Malgun Gothic",serif;font-size:40px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s{margin-top:6px;font-size:23px;color:#c9c3e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s em{font-style:normal;color:#e8c97a}
+.bar{margin-top:14px;height:5px;border-radius:3px;background:#ffffff22}.bar b{display:block;width:0;height:100%;background:#e8c97a;border-radius:3px;transition:width .5s linear}
+.hr{height:1px;background:#ffffff22;margin:18px 0 14px}
+.hd{display:flex;justify-content:space-between;align-items:baseline}.hd small{font-size:20px;color:#a9a3c9}
+#list{margin-top:4px}
+.it{display:flex;align-items:center;gap:14px;padding:10px 16px;margin-top:9px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff14;height:76px}
+.it .n{width:28px;text-align:center;font-size:22px;color:#8f89b3}
+.it .t{flex:1;min-width:0}.it .t b{display:block;font-size:25px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .t s{text-decoration:none;font-size:18px;color:#a9a3c9}
+.it .w{font-size:18px;color:#c9c3e6;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.nx{background:#e8c97a1f;border-color:#e8c97a88}.it.nx .n{color:#e8c97a}
+.it .x{display:none;cursor:pointer;color:#ff9a9a;font-size:24px;padding:0 6px}
+body.op .it .x{display:block}
+.more{margin-top:10px;text-align:center;font-size:20px;color:#a9a3c9}
+.empty{margin-top:16px;text-align:center;font-size:24px;color:#a9a3c9;padding:24px 0}
+#toast{margin-top:12px;background:#e8c97a;color:#14122b;padding:10px 20px;border-radius:30px;font-size:22px;font-weight:700;text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1}
+.foot{margin-top:auto;display:flex;align-items:center;gap:20px;padding-top:14px;border-top:1px solid #ffffff22}
+.foot img{width:104px;height:104px;border-radius:8px;border:5px solid #fff;flex:none;image-rendering:pixelated}
+.foot div{font-size:23px;color:#c9c3e6;line-height:1.5}
+#dot{position:absolute;right:14px;top:14px;width:12px;height:12px;border-radius:50%;background:#555;opacity:.7}
+#dot.ok{background:#4cd08a}#dot.bad{background:#ff6b6b}
+/* operator */
+#ops{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;background:#000c;padding:8px 12px;border-radius:40px;opacity:0;transition:opacity .3s;z-index:20;pointer-events:none}
+body.op #ops{opacity:1;pointer-events:auto}
+#ops button{background:#2a2250;color:#f3ead2;border:1px solid #e8c97a66;border-radius:30px;padding:8px 16px;font-size:15px;cursor:pointer;font-family:inherit}
+#ops button:hover{background:#3b3170}
+#ovl{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:30}
+#ovl.on{display:flex}
+.card{width:760px;max-width:94vw;max-height:94vh;overflow:auto;background:#17142f;border:1px solid #e8c97a88;border-radius:18px;padding:28px 32px;color:#f3ead2}
+.card h2{font-family:"Noto Serif KR","Malgun Gothic",serif;color:#e8c97a;margin-bottom:14px;font-size:26px}
+.card label{display:block;margin:12px 0 4px;font-size:14px;color:#c9c3e6}
+.card input,.card textarea{width:100%;background:#0d0b20;color:#f3ead2;border:1px solid #ffffff33;border-radius:8px;padding:9px 11px;font-size:15px;font-family:inherit}
+.card textarea{height:92px}
+.card .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.card button{background:#e8c97a;color:#14122b;border:0;border-radius:30px;padding:10px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.card button.g{background:#2a2250;color:#f3ead2;border:1px solid #e8c97a66}
+.card p{font-size:14px;color:#a9a3c9;line-height:1.6;margin-top:8px}
+.card kbd{background:#2a2250;border:1px solid #e8c97a55;border-radius:5px;padding:1px 7px;font-size:13px}
+#msg{margin-top:12px;font-size:14px;color:#9fe3bd;white-space:pre-wrap}
+#msg.err{color:#ffb0b0}
+#start{position:fixed;inset:0;z-index:40;background:#0b0a1cf2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#start.on{display:flex}
+#start h1{font-family:"Noto Serif KR","Malgun Gothic",serif;color:#e8c97a;font-size:54px}
+#start button{background:#e8c97a;color:#14122b;border:0;border-radius:40px;padding:18px 54px;font-size:26px;font-weight:700;cursor:pointer;font-family:inherit}
+#start p{color:#a9a3c9;font-size:18px}
+</style></head>
+<body>
+<div id="stage">
+  <div class="left" id="left"><div class="ph"><b>패드렛 슬라이드쇼</b>여기에 ON AIR 패드렛이 나옵니다<br>S 키 → 설정에서 패드렛 주소를 넣어 주세요</div></div>
+  <div class="side">
+    <div id="dot"></div>
+    <div class="lab">NOW PLAYING</div>
+    <div id="ytbox"><div id="yt"></div></div>
+    <div class="tt" id="ttl">준비 중…</div>
+    <div class="s" id="sub">&nbsp;</div>
+    <div class="bar"><b id="bar"></b></div>
+    <div class="hr"></div>
+    <div class="hd"><div class="lab">신청곡 목록</div><small id="cnt"></small></div>
+    <div id="list"></div>
+    <div id="toast"></div>
+    <div class="foot"><img alt="QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQMAAACZOPi8AAAABlBMVEUUEiv///9QjTONAAABEUlEQVR42u2ZQRJCIQxDM97/znEU2hRduPeBGz6yyrSvaZF/Ld0b7Bta67Wx6iCnD/1a/3RDJdp7s1RZ2zoF6qEdGdp7j1OyHq4PXz208BF+gPXoeFAYDObH3nz8sPWlS6+6Ps9jJj/Kf4yPLRYwX1Y8NE2kgquZ+bJEcUxqyi5VD0cJOyWXyY9KmQmTpiovPlTE6BIz/oL6DysyqHkC5UcjI0IEJsB86QJbyZLun5kvVWQqXIaDZ/ZzyhRoBAc0PkY3exhUc/1HtOh+V9ujcvtbn9MP7Dz5KDRjGiIuPzZBD6cuLD96Oha3CubHnCfrYAldj36d02jpuO9z9pyLGTv/iNvQtOoyur+97/v3xvd6AuR5JcfEe/G/AAAAAElFTkSuQmCC"><div>신청곡 QR로<br>지금 신청하세요</div></div>
+  </div>
+</div>
+
+<div id="ops">
+  <button id="bNext">⏭ 다음 곡</button><button id="bAlt">🔁 다른 영상</button><button id="bPause">⏯ 일시정지</button><button id="bMute">🔇 음소거</button><button id="bSet">⚙ 설정</button><button id="bHelp">? 도움말</button>
+</div>
+
+<div id="ovl"><div class="card" id="card"></div></div>
+
+<div id="start"><h1>2026 송년회 신청곡</h1><p>브라우저 정책상 처음 한 번은 직접 눌러야 소리가 나요</p><button id="bStart">▶ 시작하기</button></div>
+
+<script>
+(function(){
+'use strict';
+const DEF={ytKey:'',jfKey:'',formId:'263373882251057',padletUrl:'',pollSec:10,maxMin:10,
+ defaults:["Mariah Carey All I Want for Christmas Is You","Wham Last Christmas","Michael Buble Its Beginning to Look a Lot Like Christmas","Frank Sinatra Let It Snow","Ariana Grande Santa Tell Me"].join('\n')};
+const LS=(k,v)=>{try{if(v===undefined){const s=localStorage.getItem(k);return s?JSON.parse(s):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let cfg=Object.assign({},DEF,LS('atecMusicCfg')||{});
+let Q=LS('atecMusicQueue')||[];          // {sid,text,name,state:'wait'|'play'|'done'|'skip', res:[{id,title,dur}], ri:0, def:false}
+let seen=new Set(LS('atecMusicSeen')||[]);
+let defIdx=LS('atecMusicDef')||0;
+let player=null,ytReady=false,started=false,cur=null,resolving=false,lastErr='';
+const $=id=>document.getElementById(id);
+const save=()=>{LS('atecMusicQueue',Q);LS('atecMusicSeen',[...seen]);LS('atecMusicDef',defIdx)};
+const norm=s=>(s||'').toLowerCase().replace(/[\s\-_.,'"!?()\[\]·~]+/g,'');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---- scale ---- */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=$('stage');st.style.transform='scale('+s+')';st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px'}
+addEventListener('resize',fit);fit();
+
+/* ---- padlet area ---- */
+function setPadlet(){const L=$('left');const old=L.querySelector('iframe');if(old)old.remove();
+ const ph=L.querySelector('.ph');
+ if(cfg.padletUrl){ph.style.display='none';const f=document.createElement('iframe');f.src=cfg.padletUrl;f.allow='fullscreen;autoplay';L.appendChild(f)}else ph.style.display='flex'}
+
+/* ---- toast / status ---- */
+let tt=null;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),7000)}
+function dot(ok,msg){const d=$('dot');d.className=ok?'ok':'bad';d.title=msg||''}
+
+/* ---- render ---- */
+function waiting(){return Q.filter(x=>x.state==='wait')}
+function render(){
+ const w=waiting();$('cnt').textContent=w.length?('대기 '+w.length+'곡'):'';
+ let h='';const show=w.slice(0,4);
+ show.forEach((x,i)=>{h+='<div class="it'+(i===0?' nx':'')+'"><div class="n">'+(i+1)+'</div><div class="t"><b>'+esc(x.text)+'</b><s>'+(i===0?'다음 곡':'&nbsp;')+'</s></div><div class="w">'+esc(x.name||'익명')+'</div><div class="x" data-sid="'+esc(x.sid)+'" title="삭제">✕</div></div>'});
+ if(!w.length)h='<div class="empty">신청곡이 없어요<br>QR로 신청해 주세요 🎶</div>';
+ if(w.length>4)h+='<div class="more">외 '+(w.length-4)+'곡 대기 중</div>';
+ $('list').innerHTML=h;
+ const c=cur;
+ if(c){$('ttl').textContent=c.title||c.text;$('sub').innerHTML=c.def?'송년회 기본곡':(esc(c.text)+' · 신청 <em>'+esc(c.name||'익명')+'</em>')}
+}
+$('list').addEventListener('click',e=>{const x=e.target.closest('.x');if(!x)return;const it=Q.find(q=>q.sid===x.dataset.sid);if(it){it.state='skip';save();render()}});
+
+/* ---- YouTube API ---- */
+function dur(iso){const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'')||[];return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)}
+async function ytSearch(q){
+ if(!cfg.ytKey)throw new Error('유튜브 API 키가 없어요 (S 키 → 설정)');
+ const base='https://www.googleapis.com/youtube/v3/';
+ const go=async qq=>{
+  const r=await fetch(base+'search?part=snippet&type=video&videoEmbeddable=true&maxResults=6&q='+encodeURIComponent(qq)+'&key='+encodeURIComponent(cfg.ytKey));
+  const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const ids=(j.items||[]).map(i=>i.id.videoId).filter(Boolean);if(!ids.length)return [];
+  const r2=await fetch(base+'videos?part=contentDetails,status&id='+ids.join(',')+'&key='+encodeURIComponent(cfg.ytKey));
+  const j2=await r2.json();if(!r2.ok)throw new Error((j2.error&&j2.error.message)||('HTTP '+r2.status));
+  const meta={};(j2.items||[]).forEach(v=>{meta[v.id]={dur:dur(v.contentDetails.duration),emb:v.status&&v.status.embeddable!==false}});
+  return (j.items||[]).map(i=>({id:i.id.videoId,title:i.snippet.title,dur:(meta[i.id.videoId]||{}).dur||0,emb:(meta[i.id.videoId]||{}).emb!==false}))
+   .filter(v=>v.id&&v.emb&&v.dur>0&&v.dur<=cfg.maxMin*60);
+ };
+ let r=await go(q+' official audio');if(!r.length)r=await go(q);return r;
+}
+async function resolve(it){
+ if(it.res&&it.res.length)return true;
+ try{it.res=await ytSearch(it.text);it.ri=0;save();return it.res.length>0}catch(e){lastErr=e.message;dot(false,e.message);return false}
+}
+
+/* ---- playback ---- */
+function loadYT(){return new Promise(res=>{if(window.YT&&YT.Player)return res();
+ window.onYouTubeIframeAPIReady=()=>res();const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)})}
+function makePlayer(){return new Promise(res=>{player=new YT.Player('yt',{width:338,height:190,playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3},
+ events:{onReady:()=>{ytReady=true;res()},onStateChange:onState,onError:onErr}})})}
+function onState(e){
+ if(e.data===0)nextTrack('ended');            // ended
+ if(e.data===1){dot(true,'재생 중')}
+}
+function onErr(e){ // 2,5,100,101,150
+ if(!cur){return}
+ if(cur.res&&cur.ri+1<cur.res.length){cur.ri++;save();playCur()}
+ else{toast('재생할 수 없는 곡이라 건너뛰었어요');if(!cur.def)cur.state='skip';save();nextTrack('error')}
+}
+function pickNext(){
+ const w=waiting();if(w.length)return w[0];
+ const L=cfg.defaults.split('\n').map(s=>s.trim()).filter(Boolean);if(!L.length)return null;
+ const t=L[defIdx%L.length];defIdx++;save();
+ let ex=Q.find(q=>q.def&&q.text===t);
+ if(!ex){ex={sid:'def-'+Date.now()+'-'+defIdx,text:t,name:'',state:'done',res:null,ri:0,def:true};Q.push(ex);Q=Q.filter((q,i)=>!q.def||i>=Q.length-8)}
+ return ex;
+}
+async function nextTrack(why){
+ if(resolving)return;resolving=true;
+ try{
+  if(cur&&!cur.def&&cur.state==='play')cur.state='done';
+  for(let n=0;n<8;n++){
+   const it=pickNext();if(!it){cur=null;break}
+   lastErr='';const ok=await resolve(it);
+   if(ok){cur=it;if(!it.def)it.state='play';save();render();playCur();break}
+   if(!it.def)it.state='skip';
+   if(lastErr){cur=null;toast('유튜브 오류: '+lastErr);break}
+  }
+ }finally{resolving=false;save();render()}
+}
+function playCur(){
+ if(!cur||!cur.res||!cur.res[cur.ri])return;
+ const v=cur.res[cur.ri];
+ cur.title=v.title;
+ if(ytReady&&started)player.loadVideoById(v.id);
+ render();preloadNext();
+}
+async function preloadNext(){const w=waiting().filter(x=>x!==cur);if(w[0])await resolve(w[0])}
+setInterval(()=>{ // progress bar
+ try{if(player&&player.getDuration&&player.getDuration()>0){$('bar').style.width=(100*player.getCurrentTime()/player.getDuration())+'%'}}catch(e){}
+},1000);
+
+/* ---- Jotform polling ---- */
+function parseSub(s){
+ const tx=Object.values(s.answers||{}).filter(x=>x&&(x.type==='control_textbox'||x.type==='control_textarea')).sort((p,q)=>(+p.order||0)-(+q.order||0));
+ const song=tx[0]&&String(tx[0].answer||'').trim();const name=tx[1]&&String(tx[1].answer||'').trim();
+ return {song,name}
+}
+async function poll(){
+ if(!cfg.jfKey||!cfg.formId){dot(false,'젯폼 API 키가 없어요');return}
+ try{
+  const r=await fetch('https://api.jotform.com/form/'+cfg.formId+'/submissions?limit=500&orderby=created_at&direction=ASC&apiKey='+encodeURIComponent(cfg.jfKey));
+  const j=await r.json();if(!r.ok||j.responseCode>=300)throw new Error(j.message||('HTTP '+r.status));
+  let added=0,last='';
+  (j.content||[]).forEach(s=>{
+   if(seen.has(s.id)||s.status==='DELETED')return;seen.add(s.id);
+   const {song,name}=parseSub(s);if(!song)return;
+   const k=norm(song);if(Q.some(q=>!q.def&&q.state!=='skip'&&norm(q.text)===k)){return}
+   Q.push({sid:s.id,text:song,name:name||'',state:'wait',res:null,ri:0,def:false});added++;last=song;
+  });
+  dot(true,'신청 불러오기 정상');
+  if(added){save();render();toast('🎵 새 신청곡! '+last);
+   if(started&&!cur&&!resolving)nextTrack('new');else preloadNext()}
+ }catch(e){dot(false,'신청 불러오기 실패: '+e.message)}
+}
+let pt=null;function startPoll(){clearInterval(pt);poll();pt=setInterval(poll,Math.max(5,+cfg.pollSec||10)*1000)}
+function addManual(text,name){if(!text.trim())return;Q.push({sid:'m-'+Date.now(),text:text.trim(),name:name||'',state:'wait',res:null,ri:0,def:false});save();render();toast('🎵 추가: '+text.trim());if(started&&!cur&&!resolving)nextTrack('new');else preloadNext()}
+
+/* ---- operator ---- */
+let opT=null;function showOp(){document.body.classList.add('op');clearTimeout(opT);opT=setTimeout(()=>{if(!$('ovl').classList.contains('on'))document.body.classList.remove('op')},3500)}
+addEventListener('mousemove',showOp);
+function doNext(){if(!started)return;nextTrack('skip')}
+function doAlt(){if(!cur||!cur.res)return;if(cur.ri+1<cur.res.length){cur.ri++;save();playCur()}else toast('다른 검색 결과가 없어요')}
+function doPause(){if(!player)return;const s=player.getPlayerState();s===1?player.pauseVideo():player.playVideo()}
+function doMute(){if(!player)return;player.isMuted()?(player.unMute(),$('bMute').textContent='🔇 음소거'):(player.mute(),$('bMute').textContent='🔊 음소거 해제')}
+$('bNext').onclick=doNext;$('bAlt').onclick=doAlt;$('bPause').onclick=doPause;$('bMute').onclick=doMute;$('bSet').onclick=()=>openCard('set');$('bHelp').onclick=()=>openCard('help');
+function closeCard(){$('ovl').classList.remove('on')}
+function openCard(w){const c=$('card');
+ if(w==='help'){c.innerHTML='<h2>운영 단축키</h2><p><kbd>→</kbd> 또는 <kbd>N</kbd> 다음 곡 &nbsp; <kbd>R</kbd> 다른 영상(같은 곡의 다음 검색 결과) &nbsp; <kbd>Space</kbd> 일시정지/재생<br><kbd>M</kbd> 음소거 &nbsp; <kbd>X</kbd> 다음 대기곡 삭제 &nbsp; <kbd>S</kbd> 설정 &nbsp; <kbd>H</kbd> 도움말 &nbsp; <kbd>F</kbd> 전체화면<br>마우스를 움직이면 아래쪽에 운영 버튼이 나타났다가 몇 초 뒤 사라져요.<br>광고가 나오면 영상 칸의 "건너뛰기"를 직접 눌러 주세요(5초 후 활성화).</p><div class="row"><button class="g" id="cx">닫기</button></div>';
+ }else{
+  c.innerHTML='<h2>설정</h2>'+
+  '<label>유튜브 API 키</label><input id="f_yt" value="'+esc(cfg.ytKey)+'">'+
+  '<label>젯폼 API 키 (젯폼 설정 → API 에서 만든 읽기 전용 키)</label><input id="f_jf" value="'+esc(cfg.jfKey)+'">'+
+  '<label>젯폼 폼 ID</label><input id="f_fid" value="'+esc(cfg.formId)+'">'+
+  '<label>패드렛 슬라이드쇼 주소 (임베드/슬라이드쇼 URL)</label><input id="f_pad" value="'+esc(cfg.padletUrl)+'">'+
+  '<label>신청 확인 간격(초) · 곡 최대 길이(분)</label><div style="display:flex;gap:10px"><input id="f_poll" value="'+esc(cfg.pollSec)+'"><input id="f_max" value="'+esc(cfg.maxMin)+'"></div>'+
+  '<label>기본곡(신청곡이 없을 때, 한 줄에 한 곡)</label><textarea id="f_def">'+esc(cfg.defaults)+'</textarea>'+
+  '<label>직접 추가 (가수 - 제목)</label><div style="display:flex;gap:10px"><input id="f_add" placeholder="아이유 - 밤편지"><input id="f_addn" placeholder="이름(선택)" style="max-width:180px"></div>'+
+  '<div class="row"><button id="sv">저장</button><button class="g" id="ad">직접 추가</button><button class="g" id="tj">연결 테스트</button><button class="g" id="rs">신청곡 초기화</button><button class="g" id="cx">닫기</button></div><div id="msg"></div>';
+  $('sv').onclick=()=>{cfg.ytKey=$('f_yt').value.trim();cfg.jfKey=$('f_jf').value.trim();cfg.formId=$('f_fid').value.trim();cfg.padletUrl=$('f_pad').value.trim();cfg.pollSec=+$('f_poll').value||10;cfg.maxMin=+$('f_max').value||10;cfg.defaults=$('f_def').value;LS('atecMusicCfg',cfg);setPadlet();startPoll();msg('저장했어요')};
+  $('ad').onclick=()=>{addManual($('f_add').value,$('f_addn').value);$('f_add').value='';$('f_addn').value='';msg('추가했어요')};
+  $('rs').onclick=()=>{if(confirm('신청곡 목록과 확인 기록을 모두 지울까요?')){Q=[];seen=new Set();cur=null;save();render();msg('초기화했어요')}};
+  $('tj').onclick=async()=>{msg('확인 중…');let o='';
+   try{const r=await fetch('https://api.jotform.com/form/'+$('f_fid').value.trim()+'/submissions?limit=1&apiKey='+encodeURIComponent($('f_jf').value.trim()));const j=await r.json();o+=(r.ok&&j.responseCode<300)?'젯폼: 정상 (신청 '+(j.resultSet?j.resultSet.count:'?')+'건 읽음)':'젯폼 오류: '+(j.message||r.status)}catch(e){o+='젯폼 연결 실패: '+e.message+' (브라우저 접근 제한일 수 있어요)'}
+   try{const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=id&maxResults=1&q=test&key='+encodeURIComponent($('f_yt').value.trim()));const j=await r.json();o+='\n유튜브: '+(r.ok?'정상':'오류 '+((j.error&&j.error.message)||r.status))}catch(e){o+='\n유튜브 연결 실패: '+e.message}
+   msg(o,/실패|오류/.test(o))};
+ }
+ $('cx').onclick=closeCard;$('ovl').classList.add('on');document.body.classList.add('op');
+}
+function msg(t,err){const m=$('msg');if(!m)return;m.textContent=t;m.className=err?'err':''}
+$('ovl').addEventListener('mousedown',e=>{if(e.target===$('ovl'))closeCard()});
+addEventListener('keydown',e=>{
+ if(/INPUT|TEXTAREA/.test((e.target||{}).tagName))return;
+ const k=e.key;
+ if(k==='Escape')closeCard();
+ else if(k==='ArrowRight'||k==='n'||k==='N')doNext();
+ else if(k==='r'||k==='R')doAlt();
+ else if(k===' '){e.preventDefault();doPause()}
+ else if(k==='m'||k==='M')doMute();
+ else if(k==='s'||k==='S')openCard('set');
+ else if(k==='h'||k==='H'||k==='?')openCard('help');
+ else if(k==='x'||k==='X'){const w=waiting()[0];if(w){w.state='skip';save();render()}}
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+
+/* ---- start ---- */
+$('bStart').onclick=async()=>{
+ $('start').classList.remove('on');started=true;
+ try{await loadYT();await makePlayer()}catch(e){toast('유튜브 플레이어를 불러오지 못했어요');return}
+ if(!cfg.ytKey){openCard('set');msg('유튜브 API 키를 넣고 저장해 주세요',true);return}
+ // anything left "play" from a previous run goes back to waiting
+ Q.forEach(q=>{if(q.state==='play')q.state='wait'});
+ nextTrack('start');
+};
+setPadlet();render();startPoll();
+$('start').classList.add('on');
+window.__atec={get Q(){return Q},get cur(){return cur},addManual,nextTrack,poll,cfg};
+})();
+</script>
+</body></html>
