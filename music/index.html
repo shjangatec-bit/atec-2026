@@ -119,6 +119,7 @@ function setPadlet(){const L=$('left');const old=L.querySelector('iframe');if(ol
 
 /* ---- toast / status ---- */
 let tt=null;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),7000)}
+function unesc(t){const x=document.createElement('textarea');x.innerHTML=t||'';return x.value}
 function dot(ok,msg){const d=$('dot');d.className=ok?'ok':'bad';d.title=msg||''}
 
 /* ---- render ---- */
@@ -147,7 +148,7 @@ async function ytSearch(q){
   const r2=await fetch(base+'videos?part=contentDetails,status&id='+ids.join(',')+'&key='+encodeURIComponent(cfg.ytKey));
   const j2=await r2.json();if(!r2.ok)throw new Error((j2.error&&j2.error.message)||('HTTP '+r2.status));
   const meta={};(j2.items||[]).forEach(v=>{meta[v.id]={dur:dur(v.contentDetails.duration),emb:v.status&&v.status.embeddable!==false}});
-  return (j.items||[]).map(i=>({id:i.id.videoId,title:i.snippet.title,dur:(meta[i.id.videoId]||{}).dur||0,emb:(meta[i.id.videoId]||{}).emb!==false}))
+  return (j.items||[]).map(i=>({id:i.id.videoId,title:unesc(i.snippet.title),dur:(meta[i.id.videoId]||{}).dur||0,emb:(meta[i.id.videoId]||{}).emb!==false}))
    .filter(v=>v.id&&v.emb&&v.dur>0&&v.dur<=cfg.maxMin*60);
  };
  let r=await go(q+' official audio');if(!r.length)r=await go(q);return r;
