@@ -231,7 +231,7 @@ function flyMsg(m){
  const a=d.animate([{transform:'translateY('+y0+'px)',opacity:0},{transform:'translateY('+(y0-40)+'px)',opacity:1,offset:.08},{transform:'translateY('+(y1+60)+'px)',opacity:1,offset:.85},{transform:'translateY('+y1+'px)',opacity:0}],{duration:dur,easing:'linear'});
  a.onfinish=()=>d.remove();mBusy[0]=now+2800;mLast=now;return true
 }
-setInterval(()=>{if(!started)return;if(MS.length){if(flyMsg(MS[0]))MS.shift()}else if(MH.length&&Date.now()-mLast>25000){flyMsg(MH[Math.floor(Math.random()*MH.length)])}},700);
+setInterval(()=>{if(!started)return;if(MS.length&&flyMsg(MS[0]))MS.shift()},700);
 async function poll(){
  if(!cfg.jfKey||!cfg.formId){dot(false,'젯폼 API 키가 없어요');return}
  try{
