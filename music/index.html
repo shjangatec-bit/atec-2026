@@ -64,6 +64,8 @@ body.op #ops{opacity:1;pointer-events:auto}
 #start h1{font-family:"Noto Serif KR","Malgun Gothic",serif;color:#e8c97a;font-size:54px}
 #start button{background:#e8c97a;color:#14122b;border:0;border-radius:40px;padding:18px 54px;font-size:26px;font-weight:700;cursor:pointer;font-family:inherit}
 #start p{color:#a9a3c9;font-size:18px}
+#msgs{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.fly{position:absolute;left:0;white-space:nowrap;font:500 34px "Noto Serif KR","Noto Serif CJK KR",serif;color:#f6ebcf;background:rgba(10,12,34,.82);border:2px solid #e8c97a;border-radius:40px;padding:10px 28px;box-shadow:0 6px 24px rgba(0,0,0,.4);will-change:transform}
 </style></head>
 <body>
 <div id="stage">
@@ -207,10 +209,25 @@ setInterval(()=>{ // progress bar
 
 /* ---- Jotform polling ---- */
 function parseSub(s){
- const tx=Object.values(s.answers||{}).filter(x=>x&&(x.type==='control_textbox'||x.type==='control_textarea')).sort((p,q)=>(+p.order||0)-(+q.order||0));
- const song=tx[0]&&String(tx[0].answer||'').trim();const name=tx[1]&&String(tx[1].answer||'').trim();
- return {song,name}
+ const all=Object.values(s.answers||{}).filter(x=>x&&(x.type==='control_textbox'||x.type==='control_textarea'));
+ const val=x=>x?String(x.answer||'').replace(/\s+/g,' ').trim():'';
+ const tb=all.filter(x=>x.type==='control_textbox').sort((p,q)=>(+p.order||0)-(+q.order||0));
+ const by=k=>all.find(x=>String(x.text||'').indexOf(k)>=0);
+ const song=val(by('신청곡')||tb[0]);const name=val(by('이름')||tb[1]);const msg=val(by('한마디')||all.find(x=>x.type==='control_textarea'));
+ return {song,name,msg}
 }
+/* ---- live messages ---- */
+const MS=[],MH=LS('atecMsgHist')||[];let mBusy=[0,0,0],mLast=Date.now();
+function pushMsg(t,n){t=t.slice(0,60);MS.push({t,n});MH.push({t,n});if(MH.length>60)MH.shift();LS('atecMsgHist',MH)}
+function flyMsg(m){
+ const lanes=[.14,.38,.62],now=Date.now();let li=mBusy.findIndex(b=>b<now);if(li<0)return false;
+ const d=document.createElement('div');d.className='fly';d.textContent=m.t+(m.n?'  · '+m.n:'');
+ d.style.top=(lanes[li]*100)+'vh';$('msgs').appendChild(d);
+ const w=d.offsetWidth,W=innerWidth,dur=16000;
+ const a=d.animate([{transform:'translateX('+W+'px)'},{transform:'translateX('+(-w-40)+'px)'}],{duration:dur,easing:'linear'});
+ a.onfinish=()=>d.remove();mBusy[li]=now+dur*(w+200)/(W+w+40);mLast=now;return true
+}
+setInterval(()=>{if(!started)return;if(MS.length){if(flyMsg(MS[0]))MS.shift()}else if(MH.length&&Date.now()-mLast>25000){flyMsg(MH[Math.floor(Math.random()*MH.length)])}},700);
 async function poll(){
  if(!cfg.jfKey||!cfg.formId){dot(false,'젯폼 API 키가 없어요');return}
  try{
@@ -219,7 +236,7 @@ async function poll(){
   let added=0,last='';
   (j.content||[]).forEach(s=>{
    if(seen.has(s.id)||s.status==='DELETED')return;seen.add(s.id);
-   const {song,name}=parseSub(s);if(!song)return;
+   const {song,name,msg}=parseSub(s);if(msg)pushMsg(msg,name);if(!song)return;
    const k=norm(song);if(Q.some(q=>!q.def&&q.state!=='skip'&&norm(q.text)===k)){return}
    Q.push({sid:s.id,text:song,name:name||'',state:'wait',res:null,ri:0,def:false});added++;last=song;
   });
@@ -300,7 +317,8 @@ $('bStart').onclick=async()=>{
 };
 setPadlet();render();startPoll();tzStart();
 $('start').classList.add('on');
-window.__atec={get Q(){return Q},get cur(){return cur},addManual,nextTrack,poll,cfg};
+window.__atec={pushMsg,parseSub,get Q(){return Q},get cur(){return cur},addManual,nextTrack,poll,cfg};
 })();
 </script>
+<div id="msgs" aria-live="polite"></div>
 </body></html>

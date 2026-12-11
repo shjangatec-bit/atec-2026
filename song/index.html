@@ -11,7 +11,9 @@ body{min-height:100vh;min-height:100dvh;color:#f3ead2;font-family:"Noto Sans KR"
 form,.done{width:100%;max-width:360px}
 label{display:block;font-size:13px;letter-spacing:2px;color:#a9a3c9;margin:0 0 8px 4px}
 input[type=text]{width:100%;background:transparent;border:none;border-bottom:1px solid #e8c97a66;border-radius:0;color:#f3ead2;font-size:18px;padding:10px 4px;margin-bottom:30px;font-family:inherit;outline:none;-webkit-appearance:none}
-input[type=text]:focus{border-bottom-color:#e8c97a}
+input[type=text]:focus,textarea:focus{border-bottom-color:#e8c97a}
+textarea{width:100%;background:transparent;border:none;border-bottom:1px solid #e8c97a66;border-radius:0;color:#f3ead2;font-size:18px;padding:10px 4px;margin-bottom:30px;font-family:inherit;outline:none;resize:none;-webkit-appearance:none;line-height:1.5}
+.opt{letter-spacing:0;color:#7f79a3}
 input::placeholder{color:#ffffff40}
 button{width:100%;margin-top:8px;padding:16px;border:none;border-radius:40px;background:#e8c97a;color:#14122b;font-size:17px;font-weight:700;letter-spacing:2px;font-family:inherit;cursor:pointer}
 button:disabled{opacity:.6}
@@ -57,6 +59,8 @@ body.ok form{display:none}body.ok .done{display:block}
  <input type="text" name="website" class="hp" tabindex="-1" aria-hidden="true">
  <label for="song">신청곡</label>
  <input type="text" id="song" name="q2_textbox0" placeholder="가수 - 제목" maxlength="80" enterkeyhint="next">
+ <label for="msg">한마디 <span class="opt">(선택)</span></label>
+ <textarea id="msg" name="q5_message" placeholder="화면에 흘러갈 한마디" maxlength="40" rows="2"></textarea>
  <div class="err" id="err"></div>
  <label for="who">신청자</label>
  <input type="text" id="who" name="q3_textbox1" placeholder="이름 또는 팀 (비워도 돼요)" maxlength="30" enterkeyhint="send">
@@ -64,7 +68,7 @@ body.ok form{display:none}body.ok .done{display:block}
 </form>
 <div class="done">
  <h2>신청 완료</h2>
- <p><em id="dsong"></em><br>목록에 올라갔어요.<br>곧 들려 드릴게요.</p>
+ <p><em id="dsong"></em><br><span id="dtxt">목록에 올라갔어요.<br>곧 들려 드릴게요.</span></p>
  <button id="again">♪ 한 곡 더 신청하기</button>
 </div>
 <div class="s">2026 송년회 · 에이텍컴퓨터</div>
@@ -73,15 +77,15 @@ body.ok form{display:none}body.ok .done{display:block}
 var f=document.getElementById('f'),b=document.getElementById('b'),sent=false,t=null;
 function done(){if(!sent)return;sent=false;clearTimeout(t);document.body.classList.add('ok');b.disabled=false;b.textContent='♪ 신청하기'}
 f.addEventListener('submit',function(e){
- var s=document.getElementById('song');s.value=s.value.trim();
- if(!s.value){e.preventDefault();document.getElementById('err').textContent='신청곡을 적어 주세요';s.focus();return}
+ var s=document.getElementById('song'),m=document.getElementById('msg');s.value=s.value.trim();m.value=m.value.replace(/\s+/g,' ').trim();
+ if(!s.value&&!m.value){e.preventDefault();document.getElementById('err').textContent='신청곡이나 한마디 중 하나는 적어 주세요';s.focus();return}
  if(sent){e.preventDefault();return}
  document.getElementById('err').textContent='';
- document.getElementById('dsong').textContent=s.value;
+ document.getElementById('dsong').textContent=s.value||m.value;document.getElementById('dtxt').innerHTML=s.value?(m.value?'곡은 목록에, 한마디는 화면에<br>곧 올라가요.':'목록에 올라갔어요.<br>곧 들려 드릴게요.'):'화면에 곧 올라가요.';
  sent=true;b.disabled=true;b.textContent='보내는 중…';
  t=setTimeout(done,4000);
 });
 document.getElementById('jf').addEventListener('load',done);
-document.getElementById('again').onclick=function(){document.getElementById('song').value='';document.body.classList.remove('ok');document.getElementById('song').focus()};
+document.getElementById('again').onclick=function(){document.getElementById('song').value='';document.getElementById('msg').value='';document.body.classList.remove('ok');document.getElementById('song').focus()};
 </script>
 </body></html>
