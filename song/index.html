@@ -7,7 +7,8 @@
 html,body{background:#14122b}
 body{min-height:100vh;min-height:100dvh;color:#f3ead2;font-family:"Noto Sans KR",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px calc(36px + env(safe-area-inset-bottom))}
 .logo{width:150px;height:165px;margin-bottom:14px}
-.t{font-family:"Noto Serif KR",serif;font-size:15px;letter-spacing:6px;color:#e8c97a;margin-bottom:40px;text-align:center}
+.t{font-family:"Noto Serif KR",serif;font-size:15px;letter-spacing:6px;color:#e8c97a;margin-bottom:14px;text-align:center}
+.g{font-size:15px;line-height:1.6;color:#c9c3e3;text-align:center;margin-bottom:36px}
 form,.done{width:100%;max-width:360px}
 label{display:block;font-size:13px;letter-spacing:2px;color:#a9a3c9;margin:0 0 8px 4px}
 input[type=text]{width:100%;background:transparent;border:none;border-bottom:1px solid #e8c97a66;border-radius:0;color:#f3ead2;font-size:18px;padding:10px 4px;margin-bottom:30px;font-family:inherit;outline:none;-webkit-appearance:none}
@@ -53,29 +54,30 @@ body.ok form{display:none}body.ok .done{display:block}
 </svg>
 
 <div class="t">REQUEST A SONG</div>
+<div class="g">듣고 싶은 노래, 하고 싶은 한마디<br>하나만 적어도 돼요</div>
 <form id="f" action="https://submit.jotform.com/submit/263373882251057" method="post" target="jf" accept-charset="utf-8" autocomplete="off">
  <input type="hidden" name="formID" value="263373882251057">
  <input type="hidden" name="simple_spc" value="263373882251057-263373882251057">
  <input type="text" name="website" class="hp" tabindex="-1" aria-hidden="true">
- <label for="song">신청곡</label>
+ <label for="song">신청곡 <span class="opt">(선택)</span></label>
  <input type="text" id="song" name="q2_textbox0" placeholder="가수 - 제목" maxlength="80" enterkeyhint="next">
  <label for="msg">한마디 <span class="opt">(선택)</span></label>
  <textarea id="msg" name="q5_message" placeholder="화면에 흘러갈 한마디" maxlength="40" rows="2"></textarea>
  <div class="err" id="err"></div>
  <label for="who">신청자</label>
  <input type="text" id="who" name="q3_textbox1" placeholder="이름 또는 팀 (비워도 돼요)" maxlength="30" enterkeyhint="send">
- <button id="b">♪ 신청하기</button>
+ <button id="b">♪ 보내기</button>
 </form>
 <div class="done">
  <h2>신청 완료</h2>
  <p><em id="dsong"></em><br><span id="dtxt">목록에 올라갔어요.<br>곧 들려 드릴게요.</span></p>
- <button id="again">♪ 한 곡 더 신청하기</button>
+ <button id="again">♪ 하나 더 보내기</button>
 </div>
 <div class="s">2026 송년회 · 에이텍컴퓨터</div>
 <iframe name="jf" id="jf" title="submit" style="display:none"></iframe>
 <script>
 var f=document.getElementById('f'),b=document.getElementById('b'),sent=false,t=null;
-function done(){if(!sent)return;sent=false;clearTimeout(t);document.body.classList.add('ok');b.disabled=false;b.textContent='♪ 신청하기'}
+function done(){if(!sent)return;sent=false;clearTimeout(t);document.body.classList.add('ok');b.disabled=false;b.textContent='♪ 보내기'}
 f.addEventListener('submit',function(e){
  var s=document.getElementById('song'),m=document.getElementById('msg');s.value=s.value.trim();m.value=m.value.replace(/\s+/g,' ').trim();
  if(!s.value&&!m.value){e.preventDefault();document.getElementById('err').textContent='신청곡이나 한마디 중 하나는 적어 주세요';s.focus();return}
