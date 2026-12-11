@@ -291,7 +291,7 @@ function openCard(w){const c=$('card');
   '<label>직접 추가 (가수 - 제목)</label><div style="display:flex;gap:10px"><input id="f_add" placeholder="아이유 - 밤편지"><input id="f_addn" placeholder="이름(선택)" style="max-width:180px"></div>'+
   '<div class="row"><button id="sv">저장</button><button class="g" id="ad">직접 추가</button><button class="g" id="tj">연결 테스트</button><button class="g" id="lk">내 설정 링크 복사</button><button class="g" id="rs">신청곡 초기화</button><button class="g" id="cx">닫기</button></div><div id="msg"></div>';
   $('sv').onclick=()=>{cfg.ytKey=$('f_yt').value.trim();cfg.jfKey=$('f_jf').value.trim();cfg.formId=$('f_fid').value.trim();cfg.padletUrl=$('f_pad').value.trim();cfg.pollSec=+$('f_poll').value||10;cfg.maxMin=+$('f_max').value||10;cfg.defaults=$('f_def').value;LS('atecMusicCfg',cfg);setPadlet();startPoll();tzStart();msg('저장했어요')};
-  $('lk').onclick=()=>{const o={ytKey:cfg.ytKey,jfKey:cfg.jfKey,formId:cfg.formId,padletUrl:cfg.padletUrl};const u=location.origin+location.pathname+'#cfg='+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  $('lk').onclick=()=>{const o={ytKey:cfg.ytKey,jfKey:cfg.jfKey,formId:cfg.formId,padletUrl:cfg.padletUrl,pollSec:cfg.pollSec};const u=location.origin+location.pathname+'#cfg='+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
     (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>msg('링크를 복사했어요. 키가 들어 있으니 나만 보관하세요')).catch(()=>{prompt('이 링크를 복사하세요 (키가 들어 있어요)',u)})};
   $('ad').onclick=()=>{addManual($('f_add').value,$('f_addn').value);$('f_add').value='';$('f_addn').value='';msg('추가했어요')};
   $('rs').onclick=()=>{if(confirm('신청곡 목록과 확인 기록을 모두 지울까요?')){Q=[];seen=new Set();cur=null;save();render();msg('초기화했어요')}};
