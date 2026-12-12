@@ -85,6 +85,8 @@ body{font-family:"Noto Serif KR","Noto Serif CJK KR","Malgun Gothic",serif}
 .left .bar{margin-top:22px;height:6px}
 #mzone{position:relative;flex:1;margin-top:8px;min-height:120px}
 .fly{font-size:28px;padding:12px 24px 13px;border-radius:20px}.fly .nm{font-size:17px}
+.left .tt,.left .s{max-width:930px}.left .bar{width:930px}
+#qr{position:absolute;right:34px;bottom:30px;width:200px;height:200px;border-radius:12px;border:6px solid #fff;background:#fff;image-rendering:pixelated}
 </style></head>
 <body>
 <div id="stage">
@@ -95,6 +97,7 @@ body{font-family:"Noto Serif KR","Noto Serif CJK KR","Malgun Gothic",serif}
     <div class="tt" id="ttl">준비 중…</div>
     <div class="s" id="sub">&nbsp;</div>
     <div class="bar"><b id="bar"></b></div>
+    <img id="qr" alt="신청곡 보내기 QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAADeElEQVR4Xu1cW2rjQBDsiQX5lCAH2KPIN8iRjI+0N7CO4gMsSJ8BmV6quiXbYfFIwWbHuOsj6DEM7anp57SSVNage1szWkRi/G3E+sT6XOIH+2FIji0m6hqRtB0qm5TPpvd49oP5VyHmv/9+3ighYFpETkmk/kp+C6Zbvu/D3uZR5v5MicoJXd0dK9EDVbceRbpfo5Bp0+5C5V+OMtd/OdbK77TO0K7ZgNGNStf8Ee22FW5nrJ0/xt/f3q7B1fpDYWmf6YR3NMj2LPhdiNL2s+nvRZLU9o2k9liNKgOujGQMGMI+51Eav5DnZAGyyPCuaQvTDPgV4quO75vgN4/S+BWLnQ09qZ3CaUTN51vDoTT5Q56sf7/IdT01SqnBFdD2J4TOUPHQ3wUobb9Bf0fQKKIHi6WgxDVUl7f1lPoyCQ79zevLKjx6PwjrFk4yGYR9xh+zz17acM6D3xwezdfa+cEvuRytqmGq2/Yg2VTXwy3zxKG/z6e/oNaNNJhmQmQgybDecwQW/D4Zvxf6rnvWIi2qcsN9hpcw19qHGH8bj16f2f8yoIL/pX2mua5nxUYIZm8fLU/Mf9/9MOe/4PIcRFv8TLqdaffJsf73Xf9Hryfqk6dKu89ek9QjbhFQDUm0+xRJwhFDJRr1ySV4NF9r5zf9NeW0TOkqvrIkmPbZYuq188f4/6vvlh95mAxqjUYLnZkOM2fywkfwm0Np+5n2OSFgxoHvJH2reHasxiSC4+CphBnn+zmUxq+lvt6fY6XJ2RZPlSwqset0afKHPBmcva7RaHRbpcNLV+aTo/68BKXttyv/O0Va/CHOqgVeUX9eiDL5deW0UwU3137ge46f4/xoAUrj1/o3rENy1/PUF611aKfkH+/fqET30f+8AKXx+71/w4tYU6Rl2dPsjiM/yqE0ft9MdQk0PHvXFa3y8V3ZteEfNvD0oUD5V+HV5GdB0o6N2JGjIl9Mh9kJjf5nPBtowtEJ/Wrr8+y/1/pjvYxBDB+odPSSUOTQtm+sE0tl+Aj9zaK0/fD9+4XET4/aYyKhnilBibEFgt8sSuP3H/Kw/kyviy8Z7Mx/btJ5Avlv4jXlt/4cZEp6wEeEXbNR3Tebud0d5WgOec31WY7S1sfPF2bXm1rYZHhdlboXaX/jkAFX8MnBbw6l8Zvi/zOEPb9Aafsz5LmNv6i1NSPmVKdVAAAAAElFTkSuQmCC">
   </div>
   <div class="side">
     <div class="hd"><div class="lab">신청곡 목록</div><small id="cnt"></small></div>
