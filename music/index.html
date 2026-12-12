@@ -87,12 +87,14 @@ body{font-family:"Noto Serif KR","Noto Serif CJK KR","Malgun Gothic",serif}
 .fly{font-size:28px;padding:12px 24px 13px;border-radius:20px}.fly .nm{font-size:17px}
 .left .tt,.left .s{max-width:930px}.left .bar{width:930px}
 #qr{position:absolute;right:34px;bottom:30px;width:200px;height:200px;border-radius:12px;border:6px solid #fff;background:#fff;image-rendering:pixelated}
+#nowlab.kara{font-size:34px;letter-spacing:3px;color:#ffd77a;margin-top:-8px;font-weight:700}
+.kb{font-style:normal;display:inline-block;font-size:15px;letter-spacing:1px;color:#14122b;background:#e8c97a;border-radius:20px;padding:2px 10px;margin-right:10px;vertical-align:4px;font-weight:700}
 </style></head>
 <body>
 <div id="stage">
   <div class="left" id="left">
     <div id="dot"></div>
-    <div class="lab">NOW PLAYING</div>
+    <div class="lab" id="nowlab">NOW PLAYING</div>
     <div id="ytbox"><div id="yt"></div></div>
     <div class="tt" id="ttl">준비 중…</div>
     <div class="s" id="sub">&nbsp;</div>
@@ -154,18 +156,19 @@ function waiting(){return Q.filter(x=>x.state==='wait')}
 function render(){
  const w=waiting();$('cnt').textContent=w.length?('대기 '+w.length+'곡'):'';
  let h='';const show=w.slice(0,6);
- show.forEach((x,i)=>{h+='<div class="it'+(i===0?' nx':'')+'"><div class="n">'+(i+1)+'</div><div class="t"><b>'+esc(x.text)+'</b><s>'+(i===0?'다음 곡':'&nbsp;')+'</s></div><div class="w">'+esc(x.name||'익명')+'</div><div class="x" data-sid="'+esc(x.sid)+'" title="삭제">✕</div></div>'});
+ show.forEach((x,i)=>{h+='<div class="it'+(i===0?' nx':'')+'"><div class="n">'+(i+1)+'</div><div class="t"><b>'+(x.kara?'<i class="kb">노래방</i>':'')+esc(x.text)+'</b><s>'+(i===0?'다음 곡':'&nbsp;')+'</s></div><div class="w">'+esc(x.name||'익명')+'</div><div class="x" data-sid="'+esc(x.sid)+'" title="삭제">✕</div></div>'});
  if(!w.length)h='<div class="empty">아직 신청곡이 없어요 🎶</div>';
  if(w.length>6)h+='<div class="more">외 '+(w.length-6)+'곡 대기 중</div>';
  $('list').innerHTML=h;
  const c=cur;
+ {const nl=$('nowlab');if(c&&c.kara){nl.textContent='노래방 · '+(c.name||'');nl.classList.add('kara')}else{nl.textContent='NOW PLAYING';nl.classList.remove('kara')}}
  if(c){$('ttl').textContent=c.title||c.text;$('sub').innerHTML=c.def?'송년회 기본곡':(esc(c.text)+' · 신청 <em>'+esc(c.name||'익명')+'</em>')}
 }
 $('list').addEventListener('click',e=>{const x=e.target.closest('.x');if(!x)return;const it=Q.find(q=>q.sid===x.dataset.sid);if(it){it.state='skip';save();render()}});
 
 /* ---- YouTube API ---- */
 function dur(iso){const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'')||[];return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)}
-async function ytSearch(q){
+async function ytSearch(q,kara){
  if(!cfg.ytKey)throw new Error('유튜브 API 키가 없어요 (S 키 → 설정)');
  const base='https://www.googleapis.com/youtube/v3/';
  const go=async qq=>{
@@ -178,11 +181,11 @@ async function ytSearch(q){
   return (j.items||[]).map(i=>({id:i.id.videoId,title:unesc(i.snippet.title),dur:(meta[i.id.videoId]||{}).dur||0,emb:(meta[i.id.videoId]||{}).emb!==false}))
    .filter(v=>v.id&&v.emb&&v.dur>0&&v.dur<=cfg.maxMin*60);
  };
- let r=await go(q+' official audio');if(!r.length)r=await go(q);return r;
+ let r;if(kara){r=await go('TJ노래방 '+q);if(!r.length)r=await go(q+' 노래방');if(!r.length)r=await go(q+' 가사')}else{r=await go(q+' official audio');if(!r.length)r=await go(q)}return r;
 }
 async function resolve(it){
  if(it.res&&it.res.length)return true;
- try{it.res=await ytSearch(it.text);it.ri=0;save();return it.res.length>0}catch(e){lastErr=e.message;dot(false,e.message);return false}
+ try{it.res=await ytSearch(it.text,it.kara);it.ri=0;save();return it.res.length>0}catch(e){lastErr=e.message;dot(false,e.message);return false}
 }
 
 /* ---- playback ---- */
@@ -265,9 +268,9 @@ async function poll(){
   let added=0,last='';
   (j.content||[]).forEach(s=>{
    if(seen.has(s.id)||s.status==='DELETED')return;seen.add(s.id);
-   const {song,name,msg}=parseSub(s);if(msg)pushMsg(msg,name);if(!song)return;
+   let {song,name,msg}=parseSub(s);if(msg)pushMsg(msg,name);if(!song)return;let kara=false;const km=song.match(/^\[노래방\]\s*/);if(km){kara=true;song=song.slice(km[0].length).trim();if(!song)return}
    const k=norm(song);if(Q.some(q=>!q.def&&q.state!=='skip'&&norm(q.text)===k)){return}
-   Q.push({sid:s.id,text:song,name:name||'',state:'wait',res:null,ri:0,def:false});added++;last=song;
+   Q.push({sid:s.id,text:song,name:name||'',kara,state:'wait',res:null,ri:0,def:false});added++;last=(kara?'[노래방] ':'')+song;
   });
   dot(true,'신청 불러오기 정상');
   if(added){save();render();toast('🎵 새 신청곡! '+last);

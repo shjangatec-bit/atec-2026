@@ -26,6 +26,9 @@ button:disabled{opacity:.6}
 .done em{font-style:normal;color:#f3ead2}
 body.ok form{display:none}body.ok .done{display:block}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.seg{display:flex;gap:10px;margin:-14px 0 30px}
+.seg button{flex:1;min-height:46px;letter-spacing:0;white-space:nowrap;border-radius:24px;border:1px solid #e8c97a66;background:transparent;color:#c9c3e3;font-size:16px;font-family:inherit;cursor:pointer}
+.seg button.on{background:#e8c97a;color:#14122b;border-color:#e8c97a;font-weight:700}
 </style></head><body>
 <svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="none" stroke="#e8c97a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
  <g transform="rotate(-12 95 150)">
@@ -61,6 +64,7 @@ body.ok form{display:none}body.ok .done{display:block}
  <input type="text" name="website" class="hp" tabindex="-1" aria-hidden="true">
  <label for="song">신청곡 <span class="opt">(선택)</span></label>
  <input type="text" id="song" name="q2_textbox0" placeholder="가수 - 제목" maxlength="80" enterkeyhint="next">
+ <div class="seg" role="radiogroup" aria-label="재생 방식"><button type="button" class="on" data-m="listen" role="radio" aria-checked="true">♪ 듣기</button><button type="button" data-m="kara" role="radio" aria-checked="false">🎤 노래방</button></div>
  <label for="msg">한마디 <span class="opt">(선택)</span></label>
  <textarea id="msg" name="q5_message" placeholder="화면에 흘러갈 한마디" maxlength="40" rows="2"></textarea>
  <div class="err" id="err"></div>
@@ -79,15 +83,22 @@ body.ok form{display:none}body.ok .done{display:block}
 var f=document.getElementById('f'),b=document.getElementById('b'),sent=false,t=null;
 function done(){if(!sent)return;sent=false;clearTimeout(t);document.body.classList.add('ok');b.disabled=false;b.textContent='♪ 보내기'}
 f.addEventListener('submit',function(e){
- var s=document.getElementById('song'),m=document.getElementById('msg');s.value=s.value.trim();m.value=m.value.replace(/\s+/g,' ').trim();
+ var s=document.getElementById('song'),m=document.getElementById('msg'),wn=document.getElementById('who'),kara=window.__mode==='kara';s.value=s.value.replace(/^\[노래방\]\s*/,'').trim();m.value=m.value.replace(/\s+/g,' ').trim();
  if(!s.value&&!m.value){e.preventDefault();document.getElementById('err').textContent='신청곡이나 한마디 중 하나는 적어 주세요';s.focus();return}
+ if(kara&&!s.value){e.preventDefault();document.getElementById('err').textContent='노래방으로 부를 곡을 적어 주세요';s.focus();return}
+ if(kara&&!wn.value.trim()){e.preventDefault();document.getElementById('err').textContent='노래방은 부를 사람 이름을 적어 주세요';wn.focus();return}
  if(sent){e.preventDefault();return}
+ window.__orig=s.value;if(kara)s.value='[노래방] '+s.value;
  document.getElementById('err').textContent='';
- document.getElementById('dsong').textContent=s.value||m.value;document.getElementById('dtxt').innerHTML=s.value?(m.value?'곡은 목록에, 한마디는 화면에<br>곧 올라가요.':'목록에 올라갔어요.<br>곧 들려 드릴게요.'):'화면에 곧 올라가요.';
+ document.getElementById('dsong').textContent=window.__orig||m.value;document.getElementById('dtxt').innerHTML=kara?'노래방 목록에 올라갔어요.<br>차례가 되면 화면에 이름이 떠요.':window.__orig?(m.value?'곡은 목록에, 한마디는 화면에<br>곧 올라가요.':'목록에 올라갔어요.<br>곧 들려 드릴게요.'):'화면에 곧 올라가요.';
  sent=true;b.disabled=true;b.textContent='보내는 중…';
  t=setTimeout(done,4000);
 });
 document.getElementById('jf').addEventListener('load',done);
-document.getElementById('again').onclick=function(){document.getElementById('song').value='';document.getElementById('msg').value='';document.body.classList.remove('ok');document.getElementById('song').focus()};
+document.getElementById('again').onclick=function(){setMode('listen');document.getElementById('song').value='';document.getElementById('msg').value='';document.body.classList.remove('ok');document.getElementById('song').focus()};
+
+window.__mode='listen';
+function setMode(m){window.__mode=m;document.querySelectorAll('.seg button').forEach(function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});document.getElementById('err').textContent='';var w=document.getElementById('who');if(!w.dataset.ph)w.dataset.ph=w.placeholder;w.placeholder=m==='kara'?'부를 사람 이름 (꼭 적어 주세요)':w.dataset.ph}
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
 </script>
 </body></html>
