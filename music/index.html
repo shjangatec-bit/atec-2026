@@ -290,15 +290,15 @@ function setPin(t){pin=(t||'').trim();LS('atecMusicPin',pin);tzTick()}
 
 /* ---- operator ---- */
 let opT=null;function showOp(){document.body.classList.add('op');clearTimeout(opT);opT=setTimeout(()=>{if(!$('ovl').classList.contains('on'))document.body.classList.remove('op')},3500)}
-addEventListener('mousemove',showOp);
+/* buttons only on B key */
 function doNext(){if(!started)return;nextTrack('skip')}
 function doAlt(){if(!cur||!cur.res)return;if(cur.ri+1<cur.res.length){cur.ri++;save();playCur()}else toast('다른 검색 결과가 없어요')}
 function doPause(){if(!player)return;const s=player.getPlayerState();s===1?player.pauseVideo():player.playVideo()}
 function doMute(){if(!player)return;player.isMuted()?(player.unMute(),$('bMute').textContent='🔇 음소거'):(player.mute(),$('bMute').textContent='🔊 음소거 해제')}
 $('bNext').onclick=doNext;$('bAlt').onclick=doAlt;$('bPause').onclick=doPause;$('bMute').onclick=doMute;$('bSet').onclick=()=>openCard('set');$('bHelp').onclick=()=>openCard('help');
-function closeCard(){$('ovl').classList.remove('on')}
+function closeCard(){$('ovl').classList.remove('on');document.body.classList.remove('op')}
 function openCard(w){const c=$('card');
- if(w==='help'){c.innerHTML='<h2>운영 단축키</h2><p><kbd>→</kbd> 또는 <kbd>N</kbd> 다음 곡 &nbsp; <kbd>R</kbd> 다른 영상(같은 곡의 다음 검색 결과) &nbsp; <kbd>Space</kbd> 일시정지/재생<br><kbd>M</kbd> 음소거 &nbsp; <kbd>X</kbd> 다음 대기곡 삭제 &nbsp; <kbd>S</kbd> 설정 &nbsp; <kbd>P</kbd> 지금 띄울 문구 &nbsp; <kbd>H</kbd> 도움말 &nbsp; <kbd>F</kbd> 전체화면<br>마우스를 움직이면 아래쪽에 운영 버튼이 나타났다가 몇 초 뒤 사라져요.<br>광고가 나오면 영상 칸의 "건너뛰기"를 직접 눌러 주세요(5초 후 활성화).</p><div class="row"><button class="g" id="cx">닫기</button></div>';
+ if(w==='help'){c.innerHTML='<h2>운영 단축키</h2><p><kbd>→</kbd> 또는 <kbd>N</kbd> 다음 곡 &nbsp; <kbd>R</kbd> 다른 영상(같은 곡의 다음 검색 결과) &nbsp; <kbd>Space</kbd> 일시정지/재생<br><kbd>M</kbd> 음소거 &nbsp; <kbd>X</kbd> 다음 대기곡 삭제 &nbsp; <kbd>S</kbd> 설정 &nbsp; <kbd>P</kbd> 지금 띄울 문구 &nbsp; <kbd>H</kbd> 도움말 &nbsp; <kbd>F</kbd> 전체화면<br><kbd>B</kbd> 아래쪽 운영 버튼 보이기/숨기기<br>광고가 나오면 영상 칸의 "건너뛰기"를 직접 눌러 주세요(5초 후 활성화).</p><div class="row"><button class="g" id="cx">닫기</button></div>';
  }else{
   c.innerHTML='<h2>설정</h2>'+
   '<label>유튜브 API 키</label><input id="f_yt" value="'+esc(cfg.ytKey)+'">'+
@@ -334,6 +334,7 @@ addEventListener('keydown',e=>{
  else if(k==='s'||k==='S')openCard('set');
  else if(k==='h'||k==='H'||k==='?')openCard('help');
  else if(k==='p'||k==='P'){openCard('set');const f=$('f_pin');if(f)f.focus()}
+ else if(k==='b'||k==='B'){clearTimeout(opT);document.body.classList.toggle('op')}
  else if(k==='x'||k==='X'){const w=waiting()[0];if(w){w.state='skip';save();render()}}
  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 });
