@@ -98,7 +98,7 @@ document.getElementById('jf').addEventListener('load',done);
 document.getElementById('again').onclick=function(){setMode('listen');document.getElementById('song').value='';document.getElementById('msg').value='';document.body.classList.remove('ok');document.getElementById('song').focus()};
 
 window.__mode='listen';
-function setMode(m){window.__mode=m;document.querySelectorAll('.seg button').forEach(function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});document.getElementById('err').textContent='';var w=document.getElementById('who');if(!w.dataset.ph)w.dataset.ph=w.placeholder;w.placeholder=m==='kara'?'부를 사람 이름 (꼭 적어 주세요)':w.dataset.ph}
+function setMode(m){window.__mode=m;document.querySelectorAll('.seg button').forEach(function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});document.getElementById('err').textContent='';var w=document.getElementById('who');if(!w.dataset.ph)w.dataset.ph=w.placeholder;w.placeholder=m==='kara'?'부를 사람 이름 (꼭 적어 주세요)':w.dataset.ph;var g=document.getElementById('song');if(!g.dataset.ph)g.dataset.ph=g.placeholder;g.placeholder=m==='kara'?'가수 - 제목 (남자키·여자키·-2키 적어도 돼요)':g.dataset.ph}
 document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
 </script>
 </body></html>

@@ -184,7 +184,28 @@ async function ytSearch(q,kara){
   return (j.items||[]).map(i=>({id:i.id.videoId,title:unesc(i.snippet.title),dur:(meta[i.id.videoId]||{}).dur||0,emb:(meta[i.id.videoId]||{}).emb!==false}))
    .filter(v=>v.id&&v.emb&&v.dur>0&&v.dur<=cfg.maxMin*60);
  };
- let r;if(kara){r=await go('TJ노래방 '+q);if(!r.length)r=await go(q+' 노래방');if(!r.length)r=await go(q+' 가사')}else{r=await go(q+' official audio');if(!r.length)r=await go(q)}return r;
+ let r;if(kara){
+  const k=keyOf(q),c=k.core||q;r=[];
+  if(k.tag){
+   r=await go(c+' 노래방 '+k.tag);if(!r.length)r=await go('TJ노래방 '+c+' '+k.tag);
+   const hit=v=>k.re.test(v.title);r=r.filter(hit).concat(r.filter(v=>!hit(v)));
+   if(r.length&&!hit(r[0]))r=[];
+  }
+  if(!r.length)r=await go('TJ노래방 '+c);if(!r.length)r=await go(c+' 노래방');if(!r.length)r=await go(c+' 가사')
+ }else{r=await go(q+' official audio');if(!r.length)r=await go(q)}return r;
+}
+/* 노래방 키: 남자키·여자키·+2·-3키·2키 업/다운 등을 찾아 검색어로 바꿈 */
+function keyOf(q){
+ let s=' '+q+' ',tag='',re=null;
+ const G=[[/(남자|남성|남)\s*키|[\(\[]\s*남\s*[\)\]]|남자\s*버전/g,'남자키',/남자|남성|남키|\bmale\b/i],[/(여자|여성|여)\s*키|[\(\[]\s*여\s*[\)\]]|여자\s*버전/g,'여자키',/여자|여성|여키|\bfemale\b/i]];
+ for(const [x,t,r2] of G){if(x.test(s)){tag=t;re=r2;s=s.replace(x,' ');break}}
+ let n=0,m;
+ if((m=s.match(/키\s*([+-])\s*(\d{1,2})/))){n=(m[1]==='-'?-1:1)*+m[2];s=s.replace(m[0],' ')}
+ else if((m=s.match(/(^|[\s\(\[])([+-])(\d{1,2})\s*(키|key)?(?=$|[\s\)\]])/i))){n=(m[2]==='-'?-1:1)*+m[3];s=s.replace(m[0],m[1])}
+ else if((m=s.match(/(\d{1,2})\s*키\s*(업|올림|높임|up|다운|내림|낮춤|down)/i))){n=(/업|올림|높임|up/i.test(m[2])?1:-1)*+m[1];s=s.replace(m[0],' ')}
+ if(n&&n>-13&&n<13){const a=Math.abs(n);tag=(tag?tag+' ':'')+a+'키 '+(n<0?'낮춤':'높임');re=new RegExp((re?re.source+'|':'')+'[+-]?\\s*'+a+'\\s*(키|key)','i')}
+ s=s.replace(/[\(\[]\s*[\)\]]/g,' ').replace(/\s+/g,' ').trim();
+ return {core:s,tag,re};
 }
 async function resolve(it){
  if(it.res&&it.res.length)return true;
